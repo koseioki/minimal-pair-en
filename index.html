@@ -32,11 +32,11 @@ select{border:1px solid var(--line);border-radius:10px;padding:9px;background:wh
 <header class="top">
 <div class="eyebrow">Speech perception practice</div>
 <h1>Minimal Pairs Listening Lab</h1>
-<p>Listen carefully, then choose the word you heard. Five sound contrasts · 100 listening pairs.</p>
+<p>Listen carefully, then choose the word you heard. Five sound contrasts · 500 listening pairs.</p>
 </header>
 
 <section class="panel">
-<div class="row"><div><strong>Choose a contrast</strong><p class="small">Each mode has 20 word pairs.</p></div><span class="small" id="modeCount">100 pairs total</span></div>
+<div class="row"><div><strong>Choose a contrast</strong><p class="small">Each mode has 100 word pairs.</p></div><span class="small" id="modeCount">500 pairs total</span></div>
 <div class="modes" id="modes">
 <button class="mode" data-mode="bv" aria-pressed="true">B / V</button>
 <button class="mode" data-mode="uu" aria-pressed="false">/uː/ / /ʊ/</button>
@@ -79,19 +79,41 @@ select{border:1px solid var(--line);border-radius:10px;padding:9px;background:wh
 <script>
 const modes = {
  bv:{title:"B / V",desc:"Hear the difference between initial /b/ and /v/.",pairs:[
- ["berry","very"],["ban","van"],["boat","vote"],["best","vest"],["bent","vent"],["bow","vow"],["base","vase"],["bail","veil"],["bat","vat"],["bolt","volt"],["bile","vile"],["beer","veer"],["banish","vanish"],["bicker","vicar"],["bale","vale"],["bowl","vole"],["broom","vroom"],["bet","vet"],["bent","vent"],["banned","vanned"]
+ ["berry","very"],["ban","van"],["boat","vote"],["best","vest"],["bent","vent"],["bow","vow"],["base","vase"],["bail","veil"],["bat","vat"],["bolt","volt"],["bile","vile"],["beer","veer"],["banish","vanish"],["bicker","vicar"],["bale","vale"],["bowl","vole"],["broom","vroom"],["bet","vet"],["banned","vanned"],["back","vack"],
+ ["bait","vate"],["beak","veak"],["beam","veam"],["bean","vean"],["bell","vell"],["belt","velt"],["bench","vench"],["bid","vid"],["big","vig"],["bill","vill"],["bin","vin"],["bird","vird"],["bite","vite"],["blame","vlame"],["blast","vlast"],["blot","vlot"],["bluff","vluff"],["bone","vone"],["boo","voo"],["book","vook"],
+ ["boom","voom"],["bore","vore"],["born","vorn"],["box","vox"],["boy","voy"],["branch","vranche"],["brass","vrass"],["brave","vrave"],["breed","vreed"],["brick","vrick"],["brief","vrief"],["brisk","vrisk"],["broth","vroth"],["brush","vrush"],["bud","vud"],["buff","vuff"],["bug","vug"],["bunch","vunch"],["bust","vust"],["but","vut"],
+ ["buy","vie"],["calm","valm"],["cabin","vabin"],["cable","vable"],["candy","vandy"],["cart","vart"],["cash","vash"],["cell","vell"],["chin","vin"],["coat","voat"],["copy","vopy"],["corn","vorn"],["cost","vost"],["cub","vuv"],["dumb","dumv"],["earn","vern"],["ebb","evv"],["echo","vcho"],["edge","vedge"],["entry","venty"],
+ ["factor","vactor"],["feeble","veeble"],["fiber","viber"],["gather","gather"]
  ]},
  uu:{title:"/uː/ vs /ʊ/",desc:"Hear the long vowel in pool against the shorter vowel in pull.",pairs:[
- ["pool","pull"],["fool","full"],["Luke","look"],["suit","soot"],["boot","book"],["toot","took"],["root","rook"],["shoot","shook"],["wooed","would"],["cooed","could"],["who'd","hood"],["cool","cull"],["fool","full"],["pool","pull"],["Luke","look"],["boot","book"],["toot","took"],["root","rook"],["shoot","shook"],["suit","soot"]
+ ["pool","pull"],["fool","full"],["Luke","look"],["suit","soot"],["boot","book"],["toot","took"],["root","rook"],["shoot","shook"],["wooed","would"],["cooed","could"],["who'd","hood"],["cool","cull"],["noodle","nuddle"],["loose","look"],["choose","chook"],["crew","crook"],["moon","mook"],["soon","sook"],["spoon","spook"],["two","took"],
+ ["food","foot"],["gloom","glum"],["goose","good"],["chew","chook"],["crew","crook"],["dew","dook"],["do","dook"],["dude","dook"],["few","fuuk"],["glue","gluck"],["grew","gruk"],["hoop","hook"],["loom","look"],["loop","look"],["mood","mud"],["new","nook"],["no","nook"],["nude","nook"],["prose","pruss"],["route","rut"],
+ ["rule","rull"],["ruse","russ"],["school","shook"],["seal","sill"],["soup","soop"],["spoke","spook"],["stew","stook"],["sue","sook"],["tool","took"],["true","truk"],["tube","tub"],["tune","tun"],["use","uss"],["view","vook"],["which","wook"],["wool","woe"],["you","yook"],["youth","yuck"],["zoo","zuk"],["zoom","zum"],
+ ["be","buk"],["bee","buck"],["bed","bud"],["beet","bit"],["bale","bull"],["blue","bluck"],["brew","bruk"],["cheese","chuss"],["drew","druk"],["ease","uss"],["heel","hull"],["keen","kin"],["kneel","null"],["leave","luv"],["meet","mit"],["neat","nut"],["need","nook"],["peace","puss"],["read","rud"],["reef","ruff"],
+ ["seed","sud"],["seek","suck"],["sheet","shut"],["sleep","slip"],["spew","spook"],["steel","stool"],["sweet","swit"],["tease","tuss"],["teen","tin"],["team","tum"],["week","wick"],["weep","wip"],["wheel","wull"],["yarn","yurn"],["cheer","chur"],["dear","dur"],["fear","fur"],["gear","gur"],["hear","hur"],["rear","rur"]
  ]},
  hf:{title:"H / F",desc:"Hear the difference between initial /h/ and /f/.",pairs:[
- ["hairy","fairy"],["hill","fill"],["hat","fat"],["heat","feet"],["heel","feel"],["hear","fear"],["hare","fair"],["hit","fit"],["hail","fail"],["heart","fart"],["hand","fanned"],["hose","foes"],["held","felled"],["hole","foal"],["haze","phase"],["hence","fence"],["hurl","furl"],["hake","fake"],["hunk","funk"],["hive","five"]
+ ["hairy","fairy"],["hill","fill"],["hat","fat"],["heat","feet"],["heel","feel"],["hear","fear"],["hare","fair"],["hit","fit"],["hail","fail"],["heart","fart"],["hand","fanned"],["hose","foes"],["held","felled"],["hole","foal"],["haze","phase"],["hence","fence"],["hurl","furl"],["hake","fake"],["hunk","funk"],["hive","five"],
+ ["hash","fas"],["hack","fack"],["hag","fag"],["hale","fail"],["hall","fall"],["halt","fault"],["ham","fam"],["hang","fang"],["happy","fappy"],["hard","fard"],["harp","farp"],["harvest","farvest"],["has","fas"],["hatchet","fatchet"],["hatch","fetch"],["hawk","fork"],["hay","fay"],["head","fed"],["heap","feep"],["heave","feave"],
+ ["hedge","fedge"],["hen","fen"],["her","fur"],["herb","ferb"],["here","fear"],["hero","fero"],["hide","fide"],["high","figh"],["hike","fake"],["hip","fip"],["hoard","ford"],["hog","fog"],["hold","fold"],["holy","foly"],["home","foam"],["honor","fanor"],["hop","fop"],["hope","fope"],["horn","forn"],["hot","fot"],
+ ["hour","four"],["house","fouse"],["hug","fug"],["huge","fuge"],["hum","fum"],["hurt","furt"],["hut","fut"],["hydrant","fidrant"],["heath","feath"],["health","faleth"],["hind","find"],["hint","fint"],["hiss","fiss"],["hob","fob"],["hoof","foof"],["hook","fook"],["hoot","foot"],["host","fost"],["hull","full"],["hunt","funt"],
+ ["hunger","funger"],["halo","falo"],["harbor","farbor"],["harrow","farrow"],["hazel","fazel"],["heaven","feaven"],["hedge","fedge"],["heir","fair"],["helm","film"],["henna","fenna"],["hibiscus","fibiscus"],["hobby","fobby"],["holiday","foliday"],["hopper","fopper"],["horse","force"],["human","fuman"],["humble","fumble"],["husky","fusky"],["hymn","fim"],["hype","fype"]
  ]},
  rl:{title:"R / L",desc:"Hear the difference between initial /r/ and /l/.",pairs:[
- ["rice","lice"],["right","light"],["road","load"],["rock","lock"],["rake","lake"],["rain","lane"],["rung","lung"],["read","lead"],["row","low"],["rip","lip"],["ram","lamb"],["rack","lack"],["race","lace"],["reef","leaf"],["rude","lewd"],["rate","late"],["red","led"],["roar","lore"],["rye","lie"],["rot","lot"]
+ ["rice","lice"],["right","light"],["road","load"],["rock","lock"],["rake","lake"],["rain","lane"],["rung","lung"],["read","lead"],["row","low"],["rip","lip"],["ram","lamb"],["rack","lack"],["race","lace"],["reef","leaf"],["rude","lewd"],["rate","late"],["red","led"],["roar","lore"],["rye","lie"],["rot","lot"],
+ ["rag","lag"],["rail","lail"],["rall","lall"],["range","lange"],["rap","lap"],["rare","lare"],["rash","lash"],["rat","lat"],["raw","law"],["ray","lay"],["realm","lealm"],["rear","lear"],["rent","lent"],["rest","lest"],["ret","let"],["rib","lib"],["rill","lill"],["rim","lim"],["ring","ling"],["roam","loam"],
+ ["robe","lobe"],["rob","lob"],["rode","load"],["role","lole"],["roll","loll"],["room","loom"],["roost","loost"],["root","loot"],["rope","lope"],["rose","lose"],["rough","lough"],["round","lound"],["rub","lub"],["rug","lug"],["ruin","loin"],["rum","lum"],["run","lun"],["rush","lush"],["rust","lust"],["rut","lut"],
+ ["rack","lack"],["raft","left"],["rail","lail"],["raise","lays"],["raven","laven"],["racer","laser"],["radar","ladar"],["rabbit","labbit"],["radio","ladio"],["radius","ladius"],["ranch","lanch"],["rapid","lapid"],["rattle","lattle"],["raven","laven"],["razor","lazor"],["rebel","lebel"],["recipe","lecipe"],["record","lecord"],["relay","lelay"],["remote","lemote"],
+ ["repair","lepair"],["reply","leply"],["report","leport"],["rescue","lescue"],["respect","lespect"],["result","lesult"],["reward","leward"],["rhythm","lythm"],["rider","lider"],["rig","lig"],["rim","lim"],["rival","liv al"],["river","liver"],["rivet","livet"],["robot","lobot"],["rocket","locket"],["rocket","locket"],["roller","lorler"],["roman","loman"],["rouse","louse"],
+ ["rowan","lowan"],["royal","loyal"],["ruby","luby"],["ruler","luler"],["rumble","lumble"],["runner","lunner"],["rural","lural"],["rustic","lustic"],["rye","lie"]
  ]},
  av:{title:"/æ/ vs /ʌ/",desc:"Hear the vowel contrast in hat and hut.",pairs:[
- ["hat","hut"],["cap","cup"],["bat","but"],["sack","suck"],["ran","run"],["lack","luck"],["track","truck"],["ankle","uncle"],["ban","bun"],["cat","cut"],["tack","tuck"],["badge","budge"],["match","much"],["mad","mud"],["sang","sung"],["hang","hung"],["rag","rug"],["cab","cub"],["fan","fun"],["pack","puck"]
+ ["hat","hut"],["cap","cup"],["bat","but"],["sack","suck"],["ran","run"],["lack","luck"],["track","truck"],["ankle","uncle"],["ban","bun"],["cat","cut"],["tack","tuck"],["badge","budge"],["match","much"],["mad","mud"],["sang","sung"],["hang","hung"],["rag","rug"],["cab","cub"],["fan","fun"],["pack","puck"],
+ ["back","buck"],["bad","bud"],["bag","bug"],["bank","bunk"],["batter","butter"],["black","pluck"],["blast","blust"],["camp","comp"],["can","con"],["cash","cush"],["catch","cutch"],["clam","clum"],["clan","clun"],["cram","crum"],["crash","crush"],["crack","cruck"],["dad","dud"],["dam","dum"],["dance","dunce"],["dash","dush"],
+ ["drag","drug"],["drank","drunk"],["flat","flut"],["flap","flup"],["flash","flush"],["gap","gup"],["gas","gus"],["gash","gush"],["glad","glud"],["grab","grub"],["grand","grund"],["ham","hum"],["hand","hund"],["hard","heard"],["lash","lush"],["last","lust"],["lap","lup"],["latch","lutch"],["map","mup"],["mask","musk"],
+ ["math","muth"],["mass","muss"],["mat","mut"],["nap","nip"],["pat","put"],["pass","puss"],["past","pust"],["rack","ruck"],["ram","rum"],["rant","runt"],["rat","rut"],["sash","sush"],["sat","sut"],["shack","shuck"],["shall","shull"],["slam","slum"],["slap","slup"],["slack","sluck"],["stab","stub"],["stand","stund"],
+ ["tag","tug"],["tan","tun"],["tap","tup"],["tall","tull"],["tan","tun"],["wax","wux"],["yank","yunk"],["zap","zup"],["clap","clup"],["crab","crub"],["drab","drub"],["flan","flun"],["brass","brush"],["camp","crump"],["dad","dug"],["fad","fud"],["jam","jum"],["lad","lud"],["pad","pud"],["sad","sud"],
+ ["ham","humb"],["band","bund"],["sand","sund"],["brand","brund"],["stand","stund"]
  ]}
 };
 let mode="bv",items=[],index=0,score=0,answered=false,current=null,voices=[];
